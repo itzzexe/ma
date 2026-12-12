@@ -1,29 +1,30 @@
-# 🌸 Moonlit Blooms ✨
+# 💌 إلى مروتي ❤️
 
-An interactive 3D botanical flowers experience set under a romantic bluish evening sky with a glowing crescent moon, twinkling stars, floating stardust, and cursor-reactive glowing hearts.
-
----
-
-## ✨ Features
-- **7 Interactive 3D Flowers:** Lily, Rose, Spider Lily, Sunflower, Lavender, Hydrangea, and Mixed Bouquet.
-- **Romantic Evening Sky:** Bluish twilight gradient with a glowing crescent moon, twinkling stars, and drifting stardust particles.
-- **Interactive Hearts:** Move your cursor anywhere to leave a trail of soft glowing hearts.
-- **Frosted Glass UI:** Sleek pill selector at the bottom with per-flower poetic quotes.
+إهداء إلى مروة — تجربة ورد ثلاثي الأبعاد تحت سما ليلية زرگة، ويا هلال مضوّي ونجوم تلمع، ورسالة حب مكتوبة إلها بمناسبة **12/12**.
 
 ---
 
-## 🚀 How to Run Locally
-Open the project folder in your terminal and start a local server:
+## ✨ شنو بيها
+- **رسالة إلى مروة:** أول ما تنفتح الصفحة يطلع ظرف 💌، تضغط عليه وتنفتح الرسالة كاملة. وتكدر ترجعلها بأي وقت من زر «افتحي رسالتي».
+- **7 ورود ثلاثية الأبعاد:** زنبق، جوري، زنبق أحمر، عبّاد الشمس، لافندر، هيدرانجيا، وباقة ورد — وكل وردة إلها جملة خاصة.
+- **موسيقى:** «خليك معايا» لعمرو دياب تشتغل أول ما تلمس الشاشة (المتصفحات ما تسمح بالصوت قبل أول لمسة) وتبقى شغالة على طول وتعيد نفسها، بدون زر إيقاف. الملف: `music/khalik-maaya.mp3`.
+- **سما رومانسية:** هلال، نجوم تلمع، وغبار نجوم يطفو، وقلوب تطلع ويا حركة الإصبع أو الماوس.
+- **متوافق ويا الموبايل:** مصمم للآيفون (خصوصاً iPhone 16 Plus) — يحترم النوتش/Dynamic Island وشريط الهوم، ويدعم السحب والتكبير بإصبعين.
 
+---
+
+## 🚀 التشغيل محلياً
 ```bash
 python -m http.server 8080
 ```
+بعدين افتح **`http://localhost:8080/`** بالمتصفح.
 
-Then open **`http://localhost:8080/`** (or **`http://localhost:8080/botanical-point-lines.html`**) in your browser.
+الموقع ينشر تلقائياً على GitHub Pages من فرع `main`.
 
 ---
 
-## 🎮 Controls
-- **Switch Flowers:** Click the bottom pills, press **Left / Right arrow keys**, or press **`1` – `7`**.
-- **Rotate & Zoom:** Drag with mouse/touch and scroll to zoom.
-- **Pause / Resume Wind:** Press **`Spacebar`**.
+## 🎮 التحكم
+- **تبديل الوردة:** اضغط على الأزرار الجوة، أو الأسهم، أو الأرقام **`1` – `7`**.
+- **التدوير والتكبير:** اسحب بالإصبع/الماوس، وكبّر بإصبعين أو بعجلة الماوس.
+- **إيقاف/تشغيل الهوا:** زر **المسافة**.
+- **إغلاق الرسالة:** زر ✕ أو **Esc**.

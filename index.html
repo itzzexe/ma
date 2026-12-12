@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Moonlit Blooms ✨</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0b142c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="إلى مروتي">
+<meta name="format-detection" content="telephone=no,date=no">
+<title>إلى مروتي ❤️</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='50%25' r='50%25'%3E%3Cstop offset='0%25' stop-color='%23fbcfe8'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/radialGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%230b142c'/%3E%3Cg transform='translate(32 32)'%3E%3Cellipse rx='7' ry='16' fill='url(%23g)' transform='rotate(0)'/%3E%3Cellipse rx='7' ry='16' fill='url(%23g)' transform='rotate(60)'/%3E%3Cellipse rx='7' ry='16' fill='url(%23g)' transform='rotate(120)'/%3E%3Ccircle r='5' fill='%23fde047'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -12,9 +18,12 @@
     height: 100%;
     background: linear-gradient(180deg, #0b142c 0%, #162447 48%, #28234a 80%, #3a2342 100%);
     overflow: hidden;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     user-select: none;
-    touch-action: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    overscroll-behavior: none;
   }
   canvas {
     position: fixed;
@@ -22,11 +31,14 @@
     width: 100%;
     height: 100%;
     display: block;
+    touch-action: none;
     filter: drop-shadow(0 0 22px rgba(255, 135, 190, 0.28)) saturate(1.18) contrast(1.06);
   }
   #ui {
     position: fixed;
-    bottom: 20px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 16px);
+    touch-action: pan-x;
+    direction: rtl;
     left: 50%;
     transform: translateX(-50%);
     z-index: 10;
@@ -50,21 +62,23 @@
     border: 1px solid transparent;
     background: transparent;
     color: rgba(225, 235, 255, 0.72);
-    font-family: 'Plus Jakarta Sans', sans-serif;
-    font-size: 13px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
     font-weight: 500;
-    letter-spacing: 0.03em;
-    padding: 9px 18px;
+    padding: 9px 17px;
+    min-height: 40px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
     transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .pill:hover {
-    color: #fff;
-    background: rgba(255, 255, 255, 0.1);
-    border-color: rgba(255, 255, 255, 0.15);
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    .pill:hover {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.15);
+      transform: translateY(-1px);
+    }
   }
   .pill.active {
     color: #fff;
@@ -87,27 +101,410 @@
     white-space: nowrap;
     transition: opacity 0.28s ease, transform 0.28s ease;
   }
+
+  /* ---------- Dedication header ---------- */
+  #romantic-header {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 24px);
+    right: 32px;
+    z-index: 10;
+    max-width: 380px;
+    text-align: right;
+    pointer-events: none;
+  }
+  #romantic-header .ded-title {
+    font-family: 'Aref Ruqaa', 'Amiri', serif;
+    font-weight: 700;
+    font-size: 34px;
+    line-height: 1.35;
+    color: rgba(255, 236, 246, 0.96);
+    text-shadow: 0 2px 18px rgba(244, 114, 182, 0.5);
+  }
+  #romantic-header .ded-sub {
+    margin-top: 2px;
+    font-family: 'Amiri', serif;
+    font-size: 16px;
+    color: rgba(255, 214, 236, 0.82);
+  }
+  #flower-quote {
+    margin-top: 8px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    color: rgba(205, 222, 255, 0.8);
+    transition: opacity 0.3s ease;
+  }
+
+  /* ---------- Open-letter button ---------- */
+  #open-letter {
+    position: fixed;
+    left: 50%;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 82px);
+    transform: translateX(-50%);
+    z-index: 11;
+    appearance: none;
+    border: 1px solid rgba(255, 210, 235, 0.55);
+    border-radius: 999px;
+    padding: 11px 22px;
+    min-height: 44px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.62), rgba(139, 92, 246, 0.55));
+    box-shadow: 0 8px 26px rgba(244, 114, 182, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    cursor: pointer;
+    white-space: nowrap;
+    animation: pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { box-shadow: 0 8px 26px rgba(244, 114, 182, 0.42), inset 0 1px 0 rgba(255,255,255,0.28); }
+    50%      { box-shadow: 0 8px 38px rgba(244, 114, 182, 0.75), inset 0 1px 0 rgba(255,255,255,0.28); }
+  }
+
+  /* ---------- Letter overlay ---------- */
+  #letter {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: flex;
+    justify-content: center;
+    background: rgba(8, 12, 30, 0.62);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.6s ease, visibility 0.6s;
+  }
+  #letter.show { opacity: 1; visibility: visible; }
+
+  /* Envelope intro */
+  #envelope {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+    cursor: pointer;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+  }
+  #letter.opened #envelope { opacity: 0; transform: scale(0.94); pointer-events: none; }
+  #envelope .env-icon {
+    font-size: 84px;
+    line-height: 1;
+    filter: drop-shadow(0 6px 26px rgba(244, 114, 182, 0.65));
+    animation: float 3s ease-in-out infinite;
+  }
+  @keyframes float { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+  #envelope .env-to {
+    font-family: 'Aref Ruqaa', 'Amiri', serif;
+    font-size: 40px;
+    font-weight: 700;
+    color: #ffe6f2;
+    text-shadow: 0 2px 20px rgba(244, 114, 182, 0.6);
+  }
+  #envelope .env-hint {
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    color: rgba(225, 235, 255, 0.82);
+  }
+  #envelope .env-date {
+    font-family: 'Amiri', serif;
+    font-size: 18px;
+    color: rgba(255, 205, 230, 0.85);
+    direction: ltr;
+  }
+
+  /* Letter paper */
+  #letter-scroll {
+    position: absolute;
+    inset: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    padding: calc(env(safe-area-inset-top, 0px) + 64px) 18px calc(env(safe-area-inset-bottom, 0px) + 40px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.7s ease 0.2s;
+    user-select: text;
+    -webkit-user-select: text;
+  }
+  #letter.opened #letter-scroll { opacity: 1; pointer-events: auto; }
+  .paper {
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 34px 26px 30px;
+    border-radius: 26px;
+    background: linear-gradient(180deg, rgba(36, 30, 70, 0.78), rgba(48, 28, 62, 0.78));
+    border: 1px solid rgba(255, 200, 230, 0.25);
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    color: rgba(255, 240, 248, 0.94);
+    font-family: 'Amiri', serif;
+    font-size: 20px;
+    line-height: 2.05;
+    text-align: right;
+  }
+  .paper h1 {
+    margin: 0;
+    font-family: 'Aref Ruqaa', 'Amiri', serif;
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #ffe1ef;
+    text-align: center;
+    text-shadow: 0 2px 20px rgba(244, 114, 182, 0.55);
+  }
+  .paper .date {
+    margin: 2px 0 22px;
+    text-align: center;
+    font-size: 18px;
+    color: rgba(255, 196, 226, 0.85);
+    direction: ltr;
+  }
+  .paper p { margin: 0 0 1.05em; }
+  .paper p.ask { color: #ffc7e2; font-weight: 700; }
+  .paper p.end {
+    margin-top: 1.4em;
+    text-align: center;
+    font-size: 23px;
+    font-weight: 700;
+    color: #ffd6ea;
+    text-shadow: 0 2px 16px rgba(244, 114, 182, 0.5);
+  }
+  .paper .reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.9s ease, transform 0.9s ease; }
+  .paper .reveal.in { opacity: 1; transform: none; }
+  .paper-actions { display: flex; justify-content: center; margin-top: 18px; }
+  .btn-soft {
+    appearance: none;
+    border: 1px solid rgba(255, 210, 235, 0.5);
+    border-radius: 999px;
+    padding: 12px 24px;
+    min-height: 46px;
+    font-family: 'Tajawal', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, rgba(244, 114, 182, 0.6), rgba(139, 92, 246, 0.55));
+    cursor: pointer;
+  }
+  #close-letter {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 12px);
+    left: 14px;
+    z-index: 52;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(20, 24, 50, 0.6);
+    color: #fff;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  #letter.opened #close-letter { opacity: 1; pointer-events: auto; }
+
+  /* ---------- Phones (iPhone 16 Plus = 430 × 932) ---------- */
+  @media (max-width: 600px) {
+    #romantic-header {
+      top: calc(env(safe-area-inset-top, 0px) + 14px);
+      right: 16px;
+      left: 16px;
+      max-width: none;
+      text-align: center;
+    }
+    #romantic-header .ded-title { font-size: 30px; }
+    #romantic-header .ded-sub { font-size: 15px; }
+    #flower-quote { font-size: 13.5px; margin-top: 4px; }
+    #ui { padding: 6px 8px; gap: 4px; max-width: calc(100vw - 20px); }
+    .pill { font-size: 14px; padding: 8px 14px; }
+    #open-letter { bottom: calc(env(safe-area-inset-bottom, 0px) + 76px); font-size: 15px; }
+    .paper { padding: 28px 20px 24px; font-size: 19px; line-height: 2; border-radius: 22px; }
+    .paper h1 { font-size: 34px; }
+    #envelope .env-to { font-size: 36px; }
+  }
+  @media (max-height: 520px) and (orientation: landscape) {
+    #romantic-header .ded-title { font-size: 24px; }
+    #romantic-header .ded-sub { display: none; }
+    #open-letter { bottom: calc(env(safe-area-inset-bottom, 0px) + 66px); padding: 8px 18px; min-height: 38px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    #open-letter, #envelope .env-icon { animation: none; }
+    .paper .reveal { opacity: 1; transform: none; transition: none; }
+  }
 </style>
 </head>
 <body>
-<div id="badge">Lily &middot; Point-Lines</div>
+<div id="badge">زنبق</div>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
 <canvas id="sky" style="z-index:0;pointer-events:none;filter:none;"></canvas>
-<div id="romantic-header" style="position:fixed;top:26px;left:32px;z-index:10;text-align:left;pointer-events:none;max-width:340px;">
-  <div style="font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:600;font-size:24px;line-height:1.25;color:rgba(255,236,246,0.94);text-shadow:0 2px 16px rgba(244,114,182,0.42);">For someone who makes every evening brighter ✨</div>
-  <div id="flower-quote" style="margin-top:6px;font-family:'Plus Jakarta Sans',sans-serif;font-size:11.5px;font-weight:500;color:rgba(205,222,255,0.75);letter-spacing:0.14em;text-transform:uppercase;">Pure, rare &amp; unforgettable</div>
+<div id="romantic-header">
+  <div class="ded-title">إلى مروتي ❤️</div>
+  <div class="ded-sub">إهداء لأجمل صدفة وأحلى نصيب</div>
+  <div id="flower-quote">نقية، نادرة، وما تنتسى</div>
 </div>
+
+<button id="open-letter" type="button">💌 افتحي رسالتي</button>
+
+<!-- Background music: عمرو دياب – خليك معايا -->
+<audio id="bgm" src="music/khalik-maaya.mp3" loop preload="auto" playsinline></audio>
+<script>
+(() => {
+  // Music always plays — no stop button.
+  const bgm = document.getElementById('bgm');
+  bgm.volume = 0.8;
+  const unlockEvents = ['touchstart', 'touchend', 'pointerdown', 'click', 'keydown'];
+
+  function tryPlay() {
+    if (!bgm.paused) return;
+    const p = bgm.play();
+    if (p && p.catch) p.catch(() => {
+      // Blocked: browsers (iPhone especially) need a tap first, so start on the next touch anywhere.
+      unlockEvents.forEach(ev => addEventListener(ev, tryPlay, true));
+    });
+  }
+  bgm.addEventListener('playing', () => unlockEvents.forEach(ev => removeEventListener(ev, tryPlay, true)));
+  unlockEvents.forEach(ev => addEventListener(ev, tryPlay, true));
+  tryPlay();
+
+  // If anything pauses it (lock screen, another app), start it again as soon as she's back.
+  bgm.addEventListener('pause', () => { if (!document.hidden) setTimeout(tryPlay, 300); });
+  bgm.addEventListener('ended', () => { bgm.currentTime = 0; tryPlay(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) tryPlay(); });
+  addEventListener('pageshow', tryPlay);
+  addEventListener('focus', tryPlay);
+})();
+</script>
+
+<div id="letter" class="show" role="dialog" aria-modal="true" aria-label="رسالة إلى مروة">
+  <div id="envelope" role="button" tabindex="0" aria-label="افتحي الرسالة">
+    <div class="env-icon">💌</div>
+    <div class="env-to">إلى مروتي</div>
+    <div class="env-date">12/12</div>
+    <div class="env-hint">اضغطي حتى تفتحين الرسالة</div>
+  </div>
+  <button id="close-letter" type="button" aria-label="إغلاق الرسالة">✕</button>
+  <div id="letter-scroll">
+    <article class="paper">
+      <h1>إلى مروتي... ❤️</h1>
+      <div class="date">12/12</div>
+
+      <p>ما أعرف شلون أبدي، ولا أعرف إذا أكو كلام بالدنيا يكدر يوصف شكد أحبج، بس اليوم حسّيت أريد أكتب لج شي يبقى، شي من نقرا بعد سنين حنحس بالحب.</p>
+
+      <p>مروة، تدريـن شنو أحلى شي صار بحياتي؟ مو إنّي حققت حلم، ولا إنّي وصلت لشي جنت أطمحله... أحلى شي إنّي لكيتج، وصار عندي إنسانة من أفكر بيها أحس اني املك الدنيا .</p>
+
+      <p>مرات أفكر بيني وبين نفسي، شلون إنسانة وحدة تكدر تصير بهالأهمية بحياة إنسان؟ شلون يصير صوتها راحة، وضحكتها فرحة، وزعلها يوجع، وغيابها يخلّي حتى أحلى الأماكن ناقصة؟ شلون يصير عندك شخص تتمنى تحجيله كلشي، حتى الأشياء التافهة اللي تصير بيومك؟</p>
+
+      <p>إنتي مو بس حبيبتي، إنتِ الإنسانة اللي أتمنى أرجعلها بنهاية كل يوم، والوجه اللي أتمنى أشوفه من أفتح عيوني، والشخص اللي أريد أشاركه عمري بكل تفاصيله.</p>
+
+      <p>أريد أعيش وياج كلشي... مو بس اللحظات الحلوة. أريد أكون وياج بالأيام الصعبة، من تتعبين، من تضوجين، من تحسين الدنيا كلها ثگيلة عليج. أريدج تعرفين إن مو مطلوب منج تكونين قوية دائماً، ولا تبتسمين إذا بداخِلج ألف وجع. أريدج تكونين على طبيعتج وياي، لأنّي أحبج بكل حالاتج، مو بس من تكونين سعيدة.</p>
+
+      <p>ويمكن مرات ما أعرف أعبّر، ويمكن أنشغل، ويمكن أقصّر بدون ما أقصد، بس صدكيني كلبي كلة إلج وحدج. وأتمنى دائماً أكون قد هالمكانة اللي عندج، وأكون الشخص اللي تستندين عليه بدون خوف.</p>
+
+      <p class="ask">تعرفين شنو أتمنى؟</p>
+
+      <p>أتمنى نكبر سوه، وأشوف ملامحج تتغير من السنين وأظل أشوف بيها نفس البنية اللي حبيتها. أتمنى نختلف ونتراضى، نضحك على مشاكلنا القديمة، ونتذكر شلون چنّا نحلم بأشياء صارت بعدين جزء من حياتنا.</p>
+
+      <p>أتمنى يصير عدنا بيت، بيه تفاصيلنا، وضحكاتنا، وأيامنا العادية. أتمنى أرجع من الدوام وألگاج، نحچي عن يومنا، نضحك على سالفة سخيفة، ويمكن نتعارك على شغلة ما تسوى، وبعدين نتصالح... لأن حتى أبسط تفاصيل الحياة وياج إلها طعم ثاني.</p>
+
+      <p>وأتمنى من الله لا يخلّيني أشوف دمعتج ، وإذا يوم من الأيام الدنيا بَچتج، أكون الشخص اللي يمسح دمعتج ويذكّرج إنج مو وحدج.</p>
+
+      <p>مروة، أريدج تعرفين إنّي ما أريد منج تكونين مثالية، ولا أريد من حياتنا تكون مثالية. أريدنا نكون إحنا، نغلط ونتعلم، نتعب ونرتاح، ننجح ونفشل، بس نبقى نختار بعض بكل مرة.</p>
+
+      <p>يمكن ما أكدر أوعدج إني راح أخلي كل أيامچ سعيدة، لأن هذا مو بيدي، بس أكدر أوعدج إنّي راح أحاول بكل ما عندي حتى ما تحسين إنج وحدج بهالحياة.<br>
+      وانتي مو وحدج اني سندج و بضهرج<br>
+      وإذا سألتيني شنو أريد من المستقبل، أكولج أريد أشوفج بيه. أريد كل الخطط اللي نرسمها تصير يا مستقبلي انتي ، وكل حلم نحلم بيه انحققة.</p>
+
+      <p class="ask">وأريد أگولج شغلة أخيرة...</p>
+
+      <p>لو يرجع بيّ الزمن لأول يوم جمعني بيج، ولو أعرف كل التعب والتحديات والأيام اللي تنتظرنا، راح أختارج مرة ثانية. مو لأن الطريق سهل، ولا لأن الحب دائماً حلو، بس لأن إنتِي الإنسانة اللي أريد أمشي وياها بهالطريق.</p>
+
+      <p>اليوم 12/12، وبعد كل هالحچي، عندي أمنية وحدة: من يجي 12/12 السنة الجاية، واللي بعدها، واللي بعدها، أكون بعدني أكتب لج وتكونين مرتي و حبيبتي، ونكون أقرب لبعض أكثر من اليوم.</p>
+
+      <p>أحبج يا مروة، وأحب كلشي بيج، وأحب فكرة إنّه من بين كل هالبشر، صار إلي نصيب أعرفج وأحبج وأحلم وياج.</p>
+
+      <p>وإذا يوم من الأيام نسيتي شكد أحبج، ارجعي اقري هالرسالة، وتذكري أكو إنسان يتمنى من كل كلـبه إنج تبقين أجمل صدفة وأحلى نصيب وأغلى إنسانة بحياته.</p>
+
+      <p class="ask">كل 12/12 وإنتِ حبيبتي... وكل العمر وإنتِ وياي.</p>
+
+      <p class="end">أحبج، مو بس اليوم... أحبج بكل يوم بعده. ❤️</p>
+
+      <div class="paper-actions">
+        <button id="to-flowers" class="btn-soft" type="button">🌸 شوفي الورد اللي إلج</button>
+      </div>
+    </article>
+  </div>
+</div>
+
+<script>
+(() => {
+  const letter = document.getElementById('letter');
+  const env = document.getElementById('envelope');
+  const scroller = document.getElementById('letter-scroll');
+  const items = scroller.querySelectorAll('.paper > h1, .paper > .date, .paper > p, .paper-actions');
+  items.forEach(el => el.classList.add('reveal'));
+
+  let io = null;
+  if ('IntersectionObserver' in window) {
+    io = new IntersectionObserver(entries => {
+      entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { root: scroller, threshold: 0.12 });
+  }
+  function revealAll() {
+    if (io) items.forEach(el => io.observe(el));
+    else items.forEach(el => el.classList.add('in'));
+  }
+
+  function openLetter() {
+    letter.classList.add('show', 'opened');
+    document.body.classList.add('letter-open');
+    scroller.scrollTop = 0;
+    revealAll();
+  }
+  function closeLetter() {
+    letter.classList.remove('show');
+    document.body.classList.remove('letter-open');
+    setTimeout(() => letter.classList.remove('opened'), 600);
+  }
+  window.isLetterOpen = () => letter.classList.contains('show');
+
+  document.body.classList.add('letter-open');
+  env.addEventListener('click', openLetter);
+  env.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLetter(); } });
+  document.getElementById('open-letter').addEventListener('click', openLetter);
+  document.getElementById('close-letter').addEventListener('click', closeLetter);
+  document.getElementById('to-flowers').addEventListener('click', closeLetter);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && window.isLetterOpen()) closeLetter(); });
+})();
+</script>
 <canvas id="gl" style="z-index:1;"></canvas>
 <script>
 (() => {
   const sc = document.getElementById('sky');
   const ctx = sc.getContext('2d');
-  let w, h, stars = [], flies = [];
+  let w, h, stars = [], flies = [], moonCanvas = null;
   function resize() {
-    w = sc.width = window.innerWidth;
-    h = sc.height = window.innerHeight;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    sc.width = Math.round(w * dpr);
+    sc.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    moonCanvas = null;
     stars = Array.from({ length: 90 }, () => ({
       x: Math.random() * w,
       y: Math.random() * h * 0.78,
@@ -129,8 +526,10 @@
   function draw(now) {
     const t = now * 0.001;
     ctx.clearRect(0, 0, w, h);
-    // Soft glowing crescent moon (top-right)
-    const mx = w * 0.82, my = h * 0.18, mr = Math.min(w, h) * 0.048;
+    // Soft glowing crescent moon (top-left for RTL; lower on tall phones so it clears the header)
+    const portrait = h > w;
+    const mx = w * (portrait ? 0.2 : 0.16), my = h * (portrait ? 0.25 : 0.18);
+    const mr = Math.min(w, h) * (portrait ? 0.06 : 0.048);
     const mg = ctx.createRadialGradient(mx, my, mr * 0.2, mx, my, mr * 4.5);
     mg.addColorStop(0, 'rgba(210, 230, 255, 0.34)');
     mg.addColorStop(0.35, 'rgba(150, 185, 255, 0.12)');
@@ -139,15 +538,19 @@
     ctx.beginPath(); ctx.arc(mx, my, mr * 4.5, 0, Math.PI * 2); ctx.fill();
 
     // Draw crisp crescent on offscreen canvas
-    const mc = document.createElement('canvas');
-    mc.width = mc.height = Math.ceil(mr * 3);
-    const mctx = mc.getContext('2d');
-    const c = mc.width / 2;
-    mctx.fillStyle = 'rgba(245, 248, 255, 0.95)';
-    mctx.beginPath(); mctx.arc(c, c, mr, 0, Math.PI * 2); mctx.fill();
-    mctx.globalCompositeOperation = 'destination-out';
-    mctx.beginPath(); mctx.arc(c + mr * 0.42, c - mr * 0.18, mr * 0.88, 0, Math.PI * 2); mctx.fill();
-    ctx.drawImage(mc, mx - c, my - c);
+    if (!moonCanvas) {
+      const S = 3; // supersample for crisp edges on retina screens
+      moonCanvas = document.createElement('canvas');
+      moonCanvas.width = moonCanvas.height = Math.ceil(mr * 3 * S);
+      const mctx = moonCanvas.getContext('2d');
+      const cc = moonCanvas.width / 2, r = mr * S;
+      mctx.fillStyle = 'rgba(245, 248, 255, 0.95)';
+      mctx.beginPath(); mctx.arc(cc, cc, r, 0, Math.PI * 2); mctx.fill();
+      mctx.globalCompositeOperation = 'destination-out';
+      mctx.beginPath(); mctx.arc(cc + r * 0.42, cc - r * 0.18, r * 0.88, 0, Math.PI * 2); mctx.fill();
+    }
+    const c = mr * 1.5;
+    ctx.drawImage(moonCanvas, mx - c, my - c, c * 2, c * 2);
     // Twinkling stars
     for (const st of stars) {
       const a = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * st.s + st.p));
@@ -187,7 +590,7 @@
   let lastHeart = 0;
   window.addEventListener('pointermove', (e) => {
     const now = performance.now();
-    if (now - lastHeart < 55 || e.target.closest('#ui')) return;
+    if (now - lastHeart < 55 || (e.target.closest && e.target.closest('#ui, #letter, #open-letter'))) return;
     lastHeart = now;
     hearts.push({
       x: e.clientX + (Math.random() - 0.5) * 10,
@@ -199,31 +602,31 @@
     });
   });
   const quotes = {
-    'Lily': 'Pure, rare & unforgettable',
-    'Rose': 'Always yours',
-    'Spider Lily': 'A quiet kind of magic',
-    'Sunflower': "You're my sunshine",
-    'Lavender': 'Peaceful as the night',
-    'Hydrangea': 'Softness in every bloom',
-    'Mixed Bouquet': 'Every flower reminds me of you'
+    lily: 'نقية، نادرة، وما تنتسى',
+    rose: 'إلج وحدج… دائماً',
+    spider: 'سحر هادئ يشبهج',
+    sunflower: 'إنتي شمسي',
+    lavender: 'هادئة مثل الليل',
+    hydrangea: 'نعومة بكل وردة',
+    bouquet: 'كل وردة تذكّرني بيج'
   };
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('.pill');
-    if (btn && quotes[btn.textContent.trim()]) {
-      document.getElementById('flower-quote').textContent = quotes[btn.textContent.trim()];
-    }
-  });
+  const quoteEl = document.getElementById('flower-quote');
+  window.setFlowerQuote = (key) => {
+    if (!quotes[key] || quoteEl.textContent === quotes[key]) return;
+    quoteEl.style.opacity = '0';
+    setTimeout(() => { quoteEl.textContent = quotes[key]; quoteEl.style.opacity = '1'; }, 200);
+  };
   requestAnimationFrame(draw);
 })();
 </script>
-<nav id="ui" aria-label="Flower selector">
-  <button class="pill active" data-flower="lily">Lily</button>
-  <button class="pill" data-flower="rose">Rose</button>
-  <button class="pill" data-flower="spider">Spider Lily</button>
-  <button class="pill" data-flower="sunflower">Sunflower</button>
-  <button class="pill" data-flower="lavender">Lavender</button>
-  <button class="pill" data-flower="hydrangea">Hydrangea</button>
-  <button class="pill" data-flower="bouquet">Mixed Bouquet</button>
+<nav id="ui" aria-label="اختيار الوردة">
+  <button class="pill active" data-flower="lily">زنبق</button>
+  <button class="pill" data-flower="rose">جوري</button>
+  <button class="pill" data-flower="spider">زنبق أحمر</button>
+  <button class="pill" data-flower="sunflower">عبّاد الشمس</button>
+  <button class="pill" data-flower="lavender">لافندر</button>
+  <button class="pill" data-flower="hydrangea">هيدرانجيا</button>
+  <button class="pill" data-flower="bouquet">باقة ورد</button>
 </nav>
 
 <script>
@@ -1329,13 +1732,13 @@ function bindBuf(o) {
 }
 
 const FLOWER_META = {
-  lily:      { label: 'Lily · Point-Lines',           camW: 6.2, camY: 0.24, spanY: 2.15, spanX: 1.95, build: buildLilyScene },
-  rose:      { label: 'Garden Rose · Point-Lines',    camW: 7.2, camY: 0.26, spanY: 2.65, spanX: 2.45, build: buildRoseScene },
-  spider:    { label: 'Red Spider Lily · Point-Lines',camW: 7.6, camY: 0.28, spanY: 2.85, spanX: 2.65, build: buildSpiderLilyScene },
-  sunflower: { label: 'Sunflower · Point-Lines',      camW: 7.4, camY: 0.26, spanY: 2.75, spanX: 2.55, build: buildSunflowerScene },
-  lavender:  { label: 'Lavender · Point-Lines',       camW: 7.4, camY: 0.26, spanY: 2.75, spanX: 2.45, build: buildLavenderScene },
-  hydrangea: { label: 'Hydrangea · Point-Lines',      camW: 7.2, camY: 0.26, spanY: 2.65, spanX: 2.45, build: buildHydrangeaScene },
-  bouquet:   { label: 'Mixed Bouquet · Point-Lines',  camW: 7.8, camY: 0.28, spanY: 2.95, spanX: 2.75, build: buildBouquetScene }
+  lily:      { label: 'زنبق',          camW: 6.2, camY: 0.24, spanY: 2.15, spanX: 1.95, build: buildLilyScene },
+  rose:      { label: 'ورد جوري',      camW: 7.2, camY: 0.26, spanY: 2.65, spanX: 2.45, build: buildRoseScene },
+  spider:    { label: 'زنبق أحمر',     camW: 7.6, camY: 0.28, spanY: 2.85, spanX: 2.65, build: buildSpiderLilyScene },
+  sunflower: { label: 'عبّاد الشمس',   camW: 7.4, camY: 0.26, spanY: 2.75, spanX: 2.55, build: buildSunflowerScene },
+  lavender:  { label: 'لافندر',        camW: 7.4, camY: 0.26, spanY: 2.75, spanX: 2.45, build: buildLavenderScene },
+  hydrangea: { label: 'هيدرانجيا',     camW: 7.2, camY: 0.26, spanY: 2.65, spanX: 2.45, build: buildHydrangeaScene },
+  bouquet:   { label: 'باقة ورد',      camW: 7.8, camY: 0.28, spanY: 2.95, spanX: 2.75, build: buildBouquetScene }
 };
 
 const FLOWER_KEYS = Object.keys(FLOWER_META);
@@ -1354,6 +1757,7 @@ function applyFlowerGeometry(key) {
   const meta = FLOWER_META[key];
   if (!meta) return;
   currentFlower = key;
+  if (window.setFlowerQuote) window.setFlowerQuote(key);
 
   badgeEl.style.opacity = '0';
   badgeEl.style.transform = 'translateX(-50%) translateY(-4px)';
@@ -1434,6 +1838,7 @@ cv.addEventListener('pointerdown', e => {
   lastY = e.clientY;
 });
 addEventListener('pointerup', () => { isDragging = false; });
+addEventListener('pointercancel', () => { isDragging = false; });
 addEventListener('pointermove', e => {
   if (e.pointerType === 'mouse' && !isDragging) {
     mouse.tx = (e.clientX / W) * 2 - 1;
@@ -1471,6 +1876,7 @@ cv.addEventListener('touchmove', e => {
 }, { passive: true });
 
 addEventListener('wheel', e => {
+  if (window.isLetterOpen && window.isLetterOpen()) return; // let the letter scroll
   e.preventDefault();
   zoom.target = clamp(zoom.target * Math.exp(-e.deltaY * 0.0012), 0.55, 2.10);
 }, { passive: false });
@@ -1478,6 +1884,7 @@ addEventListener('wheel', e => {
 // Keyboard Navigation: Arrow Keys, Number Keys & Space Pause
 let paused = false, t = 0, last = performance.now();
 addEventListener('keydown', e => {
+  if (window.isLetterOpen && window.isLetterOpen()) return;
   if (e.key === ' ') {
     paused = !paused;
     e.preventDefault();
